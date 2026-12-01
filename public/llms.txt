@@ -1,6 +1,6 @@
 # Embra Technologies — AI / LLM Access Guide
 # https://www.embratechnologies.org/llms.txt
-# Last updated: 2026-10-26
+# Last updated: 2026-12-01
 
 ## About Embra Technologies
 
@@ -13,6 +13,17 @@ Websites are custom-built with React (Next.js). Pricing is published: the Starte
 with split payments, or $600 paid in full (custom homepage plus 2 inner pages); Growth is $1,000
 (up to 7 pages); Pro is $1,500; the optional Care Plan is $150/month. Every project starts with a free
 custom homepage sample, delivered within 24 hours.
+
+## Quick Facts
+
+- What: custom websites and local SEO (Google Business Profile, service pages, reviews) for US home service businesses.
+- Who it is for: plumbers, HVAC companies, roofers, handymen, tree services, landscapers, irrigation companies and auto body shops.
+- Price: Starter website $700 with split payments or $600 paid in full; Growth $1,000; Pro $1,500; Care Plan $150/month.
+- Free first step: a custom homepage sample within 24 hours, or a free review of a business's local search visibility.
+- Timeline: most websites launch in 2 to 4 weeks.
+- Ownership: the client owns the website and domain on every plan.
+- How we work: remote team, by phone, email and video call on US business hours (Mon–Fri, 9am–6pm ET). No office in the
+  cities listed below; no guaranteed rankings.
 
 ## Key Pages
 
@@ -87,23 +98,25 @@ features; they make no traffic or lead-growth claims.
 
 ## Areas With Location Pages
 
-Embra works remotely with businesses across the US. These pages describe work and context in specific areas;
-they are not office locations.
+Embra works remotely with businesses across the US. These pages describe work and local context in specific areas
+(licensing rules, seasons, local search); they are not office locations.
 
-- https://www.embratechnologies.org/locations/los-angeles — Los Angeles, CA
-- https://www.embratechnologies.org/locations/chicago — Chicago, IL
-- https://www.embratechnologies.org/locations/alaska — Alaska
-- https://www.embratechnologies.org/locations/anchorage — Anchorage, AK
-- https://www.embratechnologies.org/locations/fairbanks — Fairbanks, AK
-- https://www.embratechnologies.org/locations/juneau — Juneau, AK
-- https://www.embratechnologies.org/locations/denver — Denver metro (Centennial, Aurora, Boulder), CO
-- https://www.embratechnologies.org/locations/spokane — Spokane and Airway Heights, WA
-- https://www.embratechnologies.org/locations/phoenix — Phoenix metro (Tempe, Mesa), AZ
-- https://www.embratechnologies.org/locations/arkansas — Arkansas (Little Rock, Northwest Arkansas)
-- https://www.embratechnologies.org/locations/alabama — Alabama (Birmingham, Mobile, Montgomery)
-- https://www.embratechnologies.org/locations/memphis — Memphis, TN and the Mid-South
-- https://www.embratechnologies.org/locations/bridgeport — Bridgeport and Fairfield County, CT
-- https://www.embratechnologies.org/locations/brooklyn — Brooklyn, NY
+- https://www.embratechnologies.org/locations/los-angeles — Los Angeles, CA: websites for service businesses, HVAC website design and HVAC SEO, plumbing websites, auto body (Tuxford Collision case study)
+- https://www.embratechnologies.org/locations/spokane — Spokane and Airway Heights, WA: Airway Heights SEO, web design, handyman and heating websites
+- https://www.embratechnologies.org/locations/chicago — Chicago, IL: HVAC SEO and local SEO for HVAC repair and plumbing contractors (Sky High Tree Service case study)
+- https://www.embratechnologies.org/locations/juneau — Juneau, AK: Juneau SEO, roofing, gutter, plumbing and handyman websites
+- https://www.embratechnologies.org/locations/brooklyn — Brooklyn, NY: HVAC SEO, local SEO by neighborhood, home improvement contractor websites
+- https://www.embratechnologies.org/locations/anchorage — Anchorage, AK: handyman, plumbing, heating and auto body websites, local SEO
+- https://www.embratechnologies.org/locations/alabama — Birmingham, Mobile and Montgomery, AL: HVAC website design, roofing and FORTIFIED roofs, HVAC SEO
+- https://www.embratechnologies.org/locations/denver — Denver, Centennial and Aurora, CO: handyman websites, HVAC SEO, hail-damage roofing
+- https://www.embratechnologies.org/locations/fairbanks — Fairbanks, AK: SEO for heating, plumbing and contractors
+- https://www.embratechnologies.org/locations/alaska — Alaska: HVAC SEO, auto body, plumbing, roofing and handyman websites statewide
+- https://www.embratechnologies.org/locations/memphis — Memphis, TN and the Mid-South: plumber and HVAC website design, local SEO
+- https://www.embratechnologies.org/locations/bridgeport — Bridgeport and Fairfield County, CT: handyman and home improvement contractor websites
+- https://www.embratechnologies.org/locations/phoenix — Phoenix, Tempe and Mesa, AZ: AC repair and HVAC websites, HVAC SEO, handyman websites
+- https://www.embratechnologies.org/locations/arkansas — Arkansas: HVAC website design, plumber and handyman websites, local SEO
+
+For other US cities (for example Springfield), the industry pages above apply: we work remotely with businesses anywhere in the US.
 
 ## Contact
 

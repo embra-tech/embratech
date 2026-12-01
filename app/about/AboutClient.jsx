@@ -103,7 +103,8 @@ export default function AboutClient() {
             <p>
               We are a small, remote team of senior designers and engineers serving home service businesses across the United States, with support on US business hours ({siteConfig.hoursDisplay}). When you email us, the person who replies is the same person writing your code and designing your pages. No account managers, no handoffs to junior staff.
             </p>
-            <p>
+            {/* 2026-11-30: id="founder" is the target of every blog byline and of the Person schema @id. */}
+            <p id="founder">
               Embra Technologies was founded in 2026 by Md Bilaal Rahman Ali, our founder and lead developer, who also writes the guides on our <Link href="/blog" style={{ color: 'var(--primary)' }}>blog</Link>.
             </p>
             <p>

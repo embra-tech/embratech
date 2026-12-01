@@ -1185,6 +1185,64 @@ Owner's list (Search Console, top queries): roofing website design 40/31.3, roof
 
 **Undo:** revert the commit; or restore the old Juneau metaTitle in lib/cityGuides.js alone.
 
+## AR. City keywords, AI crawlers, Search Console indexing (2026-12-01, owner requested)
+
+Request: rank the top 10 cities and the next few (Centennial, Birmingham, Montgomery, Mesa, Tempe, Bridgeport) and their keywords at position 1 and in Google AI Overviews; check AI crawler access, Search Console and indexing; make sure no content is costing positions; report any animation, design or layout change.
+
+**Search Console (2026-12-01):** 35 pages indexed, 20 not. Discovered - currently not indexed (16, never crawled): 3 blog guides, /niches, 8 case studies, /services/web-design, /services/local-seo, /services/care-plan, /terms. Crawled - not indexed: /portfolio/sky-high-tree. Duplicate without user-selected canonical: the cost guide, from a crawl on Oct 2, when the page had no canonical tag and Google grouped it with an unrelated site; recrawl requested Nov 27. Page with redirect: /pricing.html and /index.html (old URLs, redirecting correctly; nothing to fix). No manual actions; Core Web Vitals: not enough field data; review snippets: none (correct).
+
+**Positions, Nov 23–29 vs 3 months:** seo company for hvac repair in chicago 4.5 (was 28), hvac seo services/company brooklyn 3.2 / 2.2, website design for handyman centennial 5.2 (was 10.2), airway heights search engine optimization 1.2 (was 4.2), seo agency juneau 7.4 (was 40.8), hvac website design ar 33.7 (was 44), birmingham al 28.6 (was 49.8), mobile al now ranks with /locations/alabama (38.6). Two moved the other way after the Nov 24 edits: juneau seo (3–10 before; 22–42 on Nov 25–28; 10.4 on Nov 29) and airway heights seo (4–7 before Nov 19; 11–27 since). Both pages were recrawled on Nov 26 and are being re-evaluated; they are not edited again this round apart from the example-search list. If either is still below its old range on Dec 8, revert that page's Nov 24 change (Juneau: the title in `lib/cityGuides.js`).
+
+**AI crawlers:** robots.txt allows everyone (only /api/ disallowed). GPTBot, OAI-SearchBot, ChatGPT-User, ClaudeBot, PerplexityBot, CCBot, Applebot, Bytespider, meta-externalagent, DuckAssistBot, Bingbot and Googlebot all get 200 and the same HTML as a browser (no firewall blocking). Content is server-rendered, so crawlers that do not run JavaScript get the full text; FAQ answers are in the HTML. No nosnippet or max-snippet limits, so pages are eligible for AI Overviews. Bing (used by ChatGPT search and Copilot) has the core pages and the new state guides.
+
+**What could cost positions, fixed:**
+- The "What X Customers Search For" chips on all 10 city guides mixed our own target phrases ("hvac website design ar", "website design for plumbers memphis", "seo agency juneau", "anchorage seo company"…) into a quoted list presented as customer searches. That is a visible list of the phrases the page wants to rank for, which Google's spam policies describe as keyword stuffing, and it made no sense to a business owner reading it. The lists now hold real customer searches for each area (e.g. "ac repair little rock", "plumber mendenhall valley"). Each removed phrase is still covered by that page's headings and FAQs.
+
+**Added (structured data, no visible change):**
+- `lib/schema.js`: `faqPageSchema()` and `locationServiceSchema()`.
+- Location pages: Service markup (website design and local SEO, areaServed the city or state, Starter $700 offer) on all 14 indexable location pages; FAQPage from the visible questions on the 10 city guides. None on the noindexed gulf-coast page.
+- Industry pages: FAQPage from the visible FAQ list on all 7.
+- Organization (every page): description, founding date, founder (same Person @id as About and blog bylines), sales contactPoint, knowsAbout. WebSite: alternate names "Embra Technologies" and the domain, publisher → Organization. Site name stays "Embra".
+
+**Added (text):** Phoenix FAQ "Do you offer HVAC SEO in Mesa and Tempe?" (mesa hvac seo 11/12.1); Denver FAQ now "…handymen in Denver and Centennial?" (handyman web designer near denver 12/24.9); Springfield named in the plumber and HVAC "my area" FAQs (plumber web design springfield 35/19.8, hvac web design springfield 13; Search Console does not say which state, so none is named).
+
+**llms.txt:** quick facts (what, who for, prices, free first step, timeline, ownership, remote, no guaranteed rankings) and, for each location page, the topics it covers.
+
+**Not changed (and why):** titles, H1s and descriptions everywhere; Chicago, Brooklyn, LA, Juneau and Spokane content (improving or still settling after Nov 24–26 edits); no animation, design or layout changes. The mobile score is 70 (desktop 100) because of the 3D homepage hero (about 1.2 s of main-thread work on a phone); changing it is an animation/design change and is left for the owner to decide.
+
+**Checks:** lint clean; build OK (135 routes); text changed only on the 10 city guides, the plumber page and the HVAC page; Googlebot and GPTBot get identical text; JSON-LD parses on every page; FAQPage counts match the visible FAQs; layout audit PROBLEMS 0.
+
+**Indexing requests, Dec 1 (live site, before the push; none of these pages changes text in AQ or AR):** 11 requested, then "Quota exceeded" on the 12th.
+- Discovered - currently not indexed: /services/web-design, the 3 blog guides (local SEO, ROI calculator, page speed), /portfolio/tuxford-collision, pnd-laundry, vvasquez-handyman, alaska-fast-fix.
+- "URL is unknown to Google": /services/local-seo (was "on Google" Nov 11; the live page returns 200, index/follow, a self-canonical and is in the sitemap, so nothing to fix on our side), /niches, /portfolio/bestbreaks.
+- Quota exceeded: /services/care-plan.
+
+Checked without a request:
+- Cost guide: still "Duplicate without user-selected canonical". Google has not crawled it since Oct 2 (Google-selected canonical: an unrelated cinema page from that crawl); the Nov 27 request is queued. The live page has a self-canonical.
+- /portfolio/sky-high-tree: "Crawled - currently not indexed" (crawled Nov 20). At 448 words it is the shortest case study (all 9 are 448-667 words; the indexed guides are 1,200-2,800). Real project facts from the owner would help more than padding.
+- /portfolio/jcp-lawn-service, royal-home-health-care, alaska-handyman-services: still "unknown to Google" 12 days after the Nov 19 requests.
+- Sitemap: Success, last read Nov 30, 53 pages. "Unknown" pages are a crawl-queue delay, not a sitemap problem.
+
+**Next indexing steps:** after the push, request a recrawl of the 10 city guides, plumber and HVAC pages (text changed) and resubmit the sitemap (new dates); then /services/care-plan, the 3 "unknown" case studies and /terms. About 10 requests a day.
+
+## AQ. External site review checked; share images, speed label, author link, address wording (2026-11-30, owner requested)
+
+The owner shared an outside review (8.2/10). Each point was checked against the live site and the code.
+
+**Review points that were wrong:** the contact page has a working form (1 form, 8 fields, rendered on the server); every URL in the sitemap has a lastmod date (53 of 53); structured data is on every page (Organization, ProfessionalService, WebSite, BreadcrumbList, BlogPosting with a Person author, Service, ContactPage, AboutPage). "9 live client projects" vs "8 live sites plus 1 SEO project" was a wording gap, not a different count.
+
+**Fixed:**
+- Share images: every page used one square 1024×1024 image, which social sites crop. New `lib/og.jsx` draws a 1200×630 image with the page's own heading; route files `opengraph-image.jsx` / `twitter-image.jsx` added for all blog posts, all location pages, the 7 industry pages and /niches, and the 4 service pages and /services. Each of those pages' `openGraph.images` now points at its own image (config-based images override file-based ones in Next 14.2). BlogPosting `image` is the post's own 1200×630 image. Homepage, About, Pricing, Portfolio, case studies, Contact, Terms and Privacy keep the existing image.
+- `lib/locations.js`: the location list moved out of `app/locations/[city]/page.jsx` (unchanged) so the page and its image share it.
+- Homepage speed panel (`components/Showcase.jsx`): "99 / 100" is the desktop score (Lighthouse on 2026-11-30: desktop 100, mobile 70, TBT 1,230 ms from the 3D hero). The "Verify report" link opened the mobile tab, so a visitor saw a lower number than the one shown. Label now says "(desktop)" and the link opens the desktop result. Not the hero.
+- Homepage project card (`components/ProjectCorridor.jsx`): "live client projects" → "client projects" (9 = 8 live sites + 1 SEO project, as About says).
+- Author: blog bylines link to `/about#founder`; the founder paragraph on About has `id="founder"`; the BlogPosting author and a new `founder` on the AboutPage Organization share the Person `@id` `/about#founder`.
+- Correction to round 3 (AP): the Brooklyn section said "Our business address is in Brooklyn" and the Bridgeport FAQ said "Our business address is in Brooklyn, New York". That breaks option B (section G: remote team, no street address published). Brooklyn now reads "Brooklyn is one of our listed service areas"; the Bridgeport FAQ says we work remotely with no Connecticut clients yet.
+
+**Checks:** lint clean, build OK (135 static routes). Crawl against the round-3 build: text changed only on /, /locations/brooklyn and /locations/bridgeport (exactly the edits above); no title, description, canonical, robots or H1 changes; Googlebot sees the same text. Layout audit PROBLEMS 0. Images return 200 image/png at 1200×630.
+
+**Owner items from the review (not changed):** confirm the 3 homepage testimonials in writing or remove them (open since section AN); "small, remote team of senior designers and engineers" on About is the owner's to confirm; case-study results need larger, dated numbers from clients; a 2-3 sentence founder bio and photo (`siteConfig.author.bio`, `image`) would strengthen the About section; portfolio includes off-niche work (laundry, home health care, travel), which is honest and can stay.
+
 ## AP. Round 3: impressions "drop", top 20 locations and remaining top-100 queries (2026-11-26, owner requested)
 
 Request: impressions dropped by almost half (Search Console, last 24 hours 399 vs previous 24 hours 963); deep analysis of the site, 3 months of Search Console and the top 100 keywords; target the top 100 keywords in the top 20 US locations that appear in queries, without hurting anything at position 1.

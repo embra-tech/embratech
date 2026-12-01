@@ -3,6 +3,7 @@ import PageHeader from '../../../components/PageHeader';
 import Breadcrumb from '../../../components/Breadcrumb';
 import Cta from '../../../components/Cta';
 import JsonLd from '../../../components/JsonLd';
+import { faqPageSchema } from '../../../lib/schema';
 import StockPhoto from '../../../components/StockPhoto';
 import FaqAccordion from '../../../components/FaqAccordion';
 import siteConfig from '../../../lib/site-config';
@@ -31,9 +32,9 @@ export const metadata = {
     url: `${siteConfig.siteUrl}/niches/roofing-website-design`,
     images: [
       {
-        url: siteConfig.ogImage,
-        width: siteConfig.ogImageWidth,
-        height: siteConfig.ogImageHeight,
+        url: '/niches/roofing-website-design/opengraph-image', // 2026-11-30: this page's own 1200×630 image (opengraph-image.jsx)
+        width: 1200,
+        height: 630,
         alt: 'Roofing website design by Embra Technologies',
       },
     ],
@@ -104,7 +105,8 @@ export default function NichePage() {
 
   return (
     <div className="page-shell">
-      <JsonLd data={jsonLdData} />
+      {/* 2026-12-01: FAQPage from the visible FAQ list below (lib/schema.js) */}
+      <JsonLd data={[...jsonLdData, faqPageSchema(FAQS, `${siteConfig.siteUrl}/niches/roofing-website-design`)].filter(Boolean)} />
       <section className="page-hero">
         <div className="wrap">
           <Breadcrumb label="Roofing Website Design" href="/niches/roofing-website-design" />

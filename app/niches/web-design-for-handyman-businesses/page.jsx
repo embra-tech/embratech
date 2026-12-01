@@ -3,6 +3,7 @@ import PageHeader from '../../../components/PageHeader';
 import Breadcrumb from '../../../components/Breadcrumb';
 import Cta from '../../../components/Cta';
 import JsonLd from '../../../components/JsonLd';
+import { faqPageSchema } from '../../../lib/schema';
 import StockPhoto from '../../../components/StockPhoto';
 import FaqAccordion from '../../../components/FaqAccordion';
 import siteConfig from '../../../lib/site-config';
@@ -32,9 +33,9 @@ export const metadata = {
     url: `${siteConfig.siteUrl}/niches/web-design-for-handyman-businesses`,
     images: [
       {
-        url: siteConfig.ogImage,
-        width: siteConfig.ogImageWidth,
-        height: siteConfig.ogImageHeight,
+        url: '/niches/web-design-for-handyman-businesses/opengraph-image', // 2026-11-30: this page's own 1200×630 image (opengraph-image.jsx)
+        width: 1200,
+        height: 630,
         alt: 'Handyman website design by Embra Technologies',
       },
     ],
@@ -89,7 +90,8 @@ export default function NichePage() {
 
   return (
     <div className="page-shell">
-      <JsonLd data={jsonLdData} />
+      {/* 2026-12-01: FAQPage from the visible FAQ list below (lib/schema.js) */}
+      <JsonLd data={[...jsonLdData, faqPageSchema(FAQS, `${siteConfig.siteUrl}/niches/web-design-for-handyman-businesses`)].filter(Boolean)} />
       <section className="page-hero">
         <div className="wrap">
           <Breadcrumb label="Handyman Website Design" href="/niches/web-design-for-handyman-businesses" />

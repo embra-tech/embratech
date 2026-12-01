@@ -37,6 +37,14 @@ const aboutSchema = [
       name: siteConfig.legalName,
       url: siteConfig.siteUrl,
       foundingDate: String(siteConfig.foundingYear),
+      // 2026-11-30: founder as a Person with the same @id the blog author schema uses (#founder on this page).
+      founder: {
+        '@type': 'Person',
+        '@id': `${siteConfig.siteUrl}/about#founder`,
+        name: siteConfig.author.name,
+        jobTitle: siteConfig.author.role,
+        url: `${siteConfig.siteUrl}/about`,
+      },
       description: siteConfig.description,
       // 2026-10-13 (option B, owner approved): no street address; remote team serving the US.
       areaServed: { '@type': 'Country', name: 'United States' },

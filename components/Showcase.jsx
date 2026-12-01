@@ -30,7 +30,10 @@ const TABS = ['Overview', 'SEO Live', 'Speed 99'];
 // the only way the real numbers get shown.
 const FINAL_METRIC = PROOF_TRAFFIC ? 280.4 : 100;
 const FINAL_LEADS = 14850;
-const PAGESPEED_REPORT_URL = 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fembratechnologies.org%2F';
+// 2026-11-30: the 99/100 is the desktop score (Lighthouse desktop 100 on 2026-11-30; mobile is 70 because of
+// the 3D hero). The report link used to open the mobile tab, so a visitor who clicked "Verify" saw a lower
+// number than the one shown. It now opens the desktop result and the label says "desktop".
+const PAGESPEED_REPORT_URL = 'https://pagespeed.web.dev/analysis?url=https%3A%2F%2Fembratechnologies.org%2F&form_factor=desktop';
 
 export default function Showcase() {
   const sectionRef = useRef(null);
@@ -177,7 +180,7 @@ export default function Showcase() {
                 title="Verify live report on Google PageSpeed Insights"
               >
                 <span className="metric-name">
-                  Google PageSpeed Score
+                  Google PageSpeed Score (desktop)
                   <span className="metric-verify-tag">
                     Verify Report
                     <svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" aria-hidden="true">

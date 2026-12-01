@@ -14,9 +14,9 @@ export const metadata = {
     url: `${siteConfig.siteUrl}/services`,
     images: [
       {
-        url: siteConfig.ogImage,
-        width: siteConfig.ogImageWidth,
-        height: siteConfig.ogImageHeight,
+        url: '/services/opengraph-image', // 2026-11-30: this page's own 1200×630 image (opengraph-image.jsx)
+        width: 1200,
+        height: 630,
         alt: 'Embra Technologies web design and SEO services',
       },
     ],

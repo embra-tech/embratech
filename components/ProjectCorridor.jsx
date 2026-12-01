@@ -234,7 +234,7 @@ export default function ProjectCorridor({ sites, totalProjects }) {
                 <Bar url="embratechnologies.org/portfolio" num={`${pad(n)} / ${pad(n)}`} />
                 <span className="corridor-door-face">
                   <span className="corridor-door-count">{totalProjects}</span>
-                  <span className="corridor-door-text">live client projects</span>
+                  <span className="corridor-door-text">client projects</span>
                 </span>
               </Link>
               <div className="pstack-body">
@@ -294,7 +294,7 @@ export default function ProjectCorridor({ sites, totalProjects }) {
                 <Bar url="embratechnologies.org/portfolio" />
                 <span className="corridor-door-face">
                   <span className="corridor-door-count">{totalProjects}</span>
-                  <span className="corridor-door-text">live client projects</span>
+                  <span className="corridor-door-text">client projects</span>
                   <span className="corridor-door-cta">See the full portfolio &rarr;</span>
                 </span>
               </Link>

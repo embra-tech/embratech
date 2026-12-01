@@ -19,8 +19,11 @@ const websiteSchema = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: siteConfig.brandName,
+  // 2026-12-01: the full name and domain as alternates, matching the Organization entity (site name stays "Embra").
+  alternateName: [siteConfig.legalName, 'embratechnologies.org'],
   url: siteConfig.siteUrl,
   description: siteConfig.description,
+  publisher: { '@id': `${siteConfig.siteUrl}/#organization` },
   // SearchAction (sitelinks search box) removed 2026-10-01: Google retired the
   // feature, and /blog?q= never performed a search. See INDEXING_FIX_CHANGELOG.md
 };

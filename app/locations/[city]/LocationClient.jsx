@@ -306,10 +306,11 @@ function BrooklynContent() {
 
       {/* 2026-11-26 (round 3): Brooklyn queries in Search Console (3 months): brooklyn hvac seo 8/11.6, hvac seo agency/services/company brooklyn (positions 6-7),
           and neighborhood searches: seo company bedford-stuyvesant 12/42.3, dyker heights 6/43, canarsie ny 5/16.6, bay ridge ny 4/21, flatbush 4/41.8.
-          Facts: NYC HPD heat season and DCWP home improvement license, checked 2026-11-26. */}
+          Facts: NYC HPD heat season and DCWP home improvement license, checked 2026-11-26.
+          2026-11-30: no business address mentioned (owner option B: remote team, no street address published). */}
       <h2 style={{ color: '#fff', fontSize: '2rem', marginBottom: '24px' }}>HVAC SEO and Local SEO for Brooklyn Businesses</h2>
       <p style={{ marginBottom: '24px' }}>
-        Brooklyn searches are neighborhood searches. A landlord in Bedford-Stuyvesant looking for a heating contractor, or a homeowner in Bay Ridge looking for a handyman, sees results shaped by where they are standing. Our business address is in Brooklyn, and the search data we see for our own site follows the same pattern: people look for an SEO company by neighborhood, from Bed-Stuy and Flatbush to Canarsie, Dyker Heights and Bay Ridge.
+        Brooklyn searches are neighborhood searches. A landlord in Bedford-Stuyvesant looking for a heating contractor, or a homeowner in Bay Ridge looking for a handyman, sees results shaped by where they are standing. Brooklyn is one of our listed service areas, and the search data we see for our own site follows the same pattern: people look for an SEO company by neighborhood, from Bed-Stuy and Flatbush to Canarsie, Dyker Heights and Bay Ridge.
       </p>
       <h3 style={{ color: '#fff', fontSize: '1.3rem', marginBottom: '16px' }}>HVAC SEO in Brooklyn</h3>
       <p style={{ marginBottom: '24px' }}>

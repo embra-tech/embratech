@@ -55,16 +55,16 @@ export function generateMetadata({ params }) {
       publishedTime: post.date,
       images: [
         {
-          url: 'https://www.embratechnologies.org/opengraph-image.jpg',
-          width: siteConfig.ogImageWidth,
-          height: siteConfig.ogImageHeight,
+          url: `/blog/${params.slug}/opengraph-image`, // 2026-11-30: the post's own 1200×630 image
+          width: 1200,
+          height: 630,
           alt: post.title,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      images: ['https://www.embratechnologies.org/opengraph-image.jpg'],
+      images: [`/blog/${params.slug}/opengraph-image`],
     },
   };
 }
@@ -104,9 +104,11 @@ export default function BlogPostPage({ params }) {
       '@type': 'WebPage',
       '@id': `${siteConfig.siteUrl}/blog/${params.slug}`,
     },
-    image: `${siteConfig.siteUrl}${siteConfig.ogImage}`,
+    // 2026-11-30: the post's own 1200×630 share image (app/blog/[slug]/opengraph-image.jsx) instead of the square sitewide one.
+    image: `${siteConfig.siteUrl}/blog/${params.slug}/opengraph-image`,
     author: {
       '@type': 'Person',
+      '@id': `${siteConfig.siteUrl}/about#founder`,
       name: siteConfig.author.name !== 'TODO_OWNER' ? siteConfig.author.name : post.author,
       jobTitle: siteConfig.author.role !== 'TODO_OWNER' ? siteConfig.author.role : 'Lead Technical Architect',
       worksFor: {
@@ -177,7 +179,8 @@ export default function BlogPostPage({ params }) {
           >
             <span>{post.date}</span>
             <span>·</span>
-            <span>By {post.author}</span>
+            {/* 2026-11-30: byline links to the founder section of /about, the page the author schema points to. */}
+            <span>By <Link href="/about#founder" style={{ color: 'inherit', textDecoration: 'underline' }}>{post.author}</Link></span>
             <span>·</span>
             <span>{post.readTime}</span>
           </div>

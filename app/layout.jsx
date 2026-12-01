@@ -97,6 +97,32 @@ const globalSchema = [
     "name": siteConfig.legalName,
     "url": siteConfig.siteUrl,
     "logo": `${siteConfig.siteUrl}${siteConfig.logo}`,
+    // 2026-12-01: fuller entity description for search engines and AI assistants: what the company does,
+    // who founded it (same Person @id as the About page and blog bylines), how to reach sales, and its topics.
+    "description": siteConfig.description,
+    "foundingDate": String(siteConfig.foundingYear),
+    "founder": { "@type": "Person", "@id": `${siteConfig.siteUrl}/about#founder`, "name": siteConfig.author.name },
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "sales",
+        "telephone": siteConfig.phone,
+        "email": siteConfig.email,
+        "areaServed": "US",
+        "availableLanguage": "English"
+      }
+    ],
+    "knowsAbout": [
+      "Website design for home service businesses",
+      "Local SEO",
+      "Google Business Profile optimization",
+      "HVAC website design",
+      "Plumber website design",
+      "Roofing website design",
+      "Handyman website design",
+      "Auto body shop website design",
+      "Landscaping and tree service website design"
+    ],
     // 2026-11-24: sameAs only when we have real profiles (see lib/site-config.js)
     ...(Object.values(siteConfig.social).some(Boolean) ? { "sameAs": Object.values(siteConfig.social).filter(Boolean) } : {}),
   },
