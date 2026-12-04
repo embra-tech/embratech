@@ -1185,6 +1185,57 @@ Owner's list (Search Console, top queries): roofing website design 40/31.3, roof
 
 **Undo:** revert the commit; or restore the old Juneau metaTitle in lib/cityGuides.js alone.
 
+## AT. 7-day analysis ("17 to 24"), top 30 queries, AI Overviews; Juneau title restored (2026-12-04, owner requested)
+
+Request: deep analysis of the last 7 days in Search Console, the website and performance; why positions dropped from 17 to 24, and fix it; top 3 for the top 30 queries and in Google AI Overviews.
+
+**No site-wide drop.** Last 7 days vs the previous 7: impressions 2,350 to 4,440, average position 28.1 to 21.9, clicks 1 to 2. Without the sweep queries: 1,554 to 3,061 impressions, 29.1 to 25.0. The 167 queries seen in both weeks: 25.3 to 21.7 (105 better, 41 worse); 340 new queries (1,232 impressions at 31.2). Daily: Dec 1 (sweep) 1,511 at 18.7; Dec 2 621 at 23.0; Dec 3 625 at 26.8. "17" is the sweep day; "24" is the normal level. Dec 2 vs Dec 3: the 120 queries on both days went 22.6 to 22.1; the daily average moves with the query mix (Denver page: 43 impressions at 7.3 on Dec 2, 4 on Dec 3).
+
+**Top 30 queries (7 days, sweep excluded), by position:**
+- Top 3: ac company seo 2.8 (/blog/hvac-local-seo); website design for handyman centennial 2.7 on /locations/denver.
+- 4-8: heating and cooling seo 4.2, air conditioning repair seo 4.0, seo basics for hvac companies 5.8, air conditioning seo 6.0 (all /blog/hvac-local-seo); seo company for hvac repair in chicago 4.7; website for handyman centennial 7.7.
+- 11-25: select hvac keywords 11 (5.5 on /blog/hvac-keywords), collision repair marketing 14.8, hvac website content 16.3, plumber web design 16.7, auto body shop website design 16.8, juneau seo 17.4, collision repair website design 17.7, best hvac websites 19.4, auto body website design 20.1, auto body shop marketing 21.5 (154 impressions), hvac website examples 22.2, handyman website design 22.7, hvac keywords 24.3, airway heights seo 24.6.
+- 26 and deeper: hvac website design la 27.9, hvac website design ar 28.5, hvac websites 28.9, auto body marketing 31.2, hvac web design 34.5 (174 impressions), hvac website 35.2, explorehvac & home services 48.2 (another company's name, not a target), hvac website design 50.7.
+
+**Fixed:** Juneau title restored to "SEO Agency Services for Juneau Service Businesses". Daily "juneau seo": 3.0-10.7 from Nov 7 to Nov 24 (one day at 18.3), then 33.2, 22.2, 41.8, 21.8, 10.4, 10.0, 17.2, 17.8 and 38.5 (Nov 25 - Dec 3) under the Nov 24 title. "seo agency juneau" (about 1 impression a day) was similar before and after. Sitemap date for Juneau: 2026-12-04.
+
+**Not changed, and why:**
+- Spokane: "airway heights seo" held 4.4-6.8 from Nov 12 to Nov 18 and has been volatile (2.8-35.7) since Nov 19, before any Spokane content change (FAQs Nov 24, example list Dec 1); the only change around Nov 18 was the meta description. "airway heights search engine optimization" is at 1.2. Nothing to revert.
+- The Nov 24 guides are still climbing: hvac website examples 49.6 to 22.2, best hvac websites 57.3 to 19.4, hvac keywords 38.6 to 24.3, select hvac keywords 23.3 to 5.5 on /blog/hvac-keywords. Left alone. If "hvac website examples" stalls above 10 by mid-December, the next step is a set of real HVAC websites checked against the guide's 12-point list. That would change this page's rule of naming no other company, so it is the owner's call.
+- /blog/hvac-local-seo carries five queries at 2.8-6.0 and the most AI-feature impressions; not edited.
+
+**Performance (Lighthouse, mobile, live site, Dec 4):** /blog/hvac-local-seo 91 (LCP 2.6 s, TBT 210 ms), /blog/auto-body-shop-marketing 95 (LCP 2.8 s, TBT 120 ms), /niches/plumber-website-design 94 (LCP 2.8 s, TBT 130 ms); SEO 100, best practices 100 and CLS 0 on all three. Not what limits these rankings.
+
+**AI features (Search Console generative AI report, 7 days vs previous 7):** 265 impressions vs 57, 1 click (/contact). Pages: /niches/web-design-for-handyman-businesses 60 (new), /blog/hvac-local-seo 52 (13), /locations/spokane 41 (13), /niches/plumber-website-design 27 (2), /locations/juneau 18 (4), /blog/hvac-keywords 16 (1), /blog/auto-body-shop-marketing 10 (0), /locations/denver 8, / 7.
+
+**Checks:** lint clean; build OK (135 routes); crawl of all 53 pages against the live site: only the Juneau title differs (no text, H1, canonical or JSON-LD change).
+
+**After deploy:** request indexing for /locations/juneau; resubmit the sitemap.
+
+## AS. Average position 17.7 to 25.3 in 24 hours: analysis (2026-12-02, owner requested)
+
+Request: explain why the average position went from 17.7 to 25.3 in the last 24 hours; improve impressions and get the average position below 7.
+
+**Cause: the weekly rank-tracker sweep, not a ranking loss.** Search Console "last 24 hours vs previous 24 hours": 588 vs 1,550 impressions, 25.3 vs 17.7. Of the previous period's 1,341 query-level impressions, 783 came from 329 "website design for handyman/plumbers [city]" queries at an average of 11.3, all around 14:30 IST on Tue Dec 1 (the same automated pattern as Nov 3, 9, 17 and 24; see AP). Without them: 558 impressions at 24.2 before, 508 at 26.7 now. The 97 queries seen in both periods: 23.0 before, 22.5 now (34 better, 41 worse). New in the last 24 hours: 110 queries, 161 impressions at 33.1 (broader searches), which pull the average up while adding impressions.
+
+**Trend (normal days, site-wide daily):** early November 330-410 impressions a day at 44-49; Nov 14-22 about 130 a day at 19-30 (Google stopped showing the site on many deep results); Nov 25-30 380-640 a day at 22.5-26.7. HVAC page weekly: 58.9 (Nov 2), 49.9, 44.3, 34.7 (Nov 23), about 33-34 a day since Nov 26.
+
+**Why "average position below 7" is not a usable target:** in the last 28 days about 60% of real impressions come from national "HVAC / roofing website design" searches at positions 30-80 (/niches/hvac-website-design 2,576 impressions at 49.9; /niches/roofing-website-design 724 at 36.3). If every query now in positions 1-30 moved to 1, the site average would still be about 31. The average only falls below 7 if the site stops appearing for those searches, which would cut impressions by more than half. Track instead: positions for a fixed list of target queries (sheet), clicks, and AI-feature appearances.
+
+**Generative AI report (new in Search Console, beta):** 282 impressions and 2 clicks in 3 months, rising from near zero to about 30 a day since Nov 24. Pages: /blog/hvac-local-seo 93, /locations/spokane 47, /niches/auto-body-shop-website-design 28, / 20 (2 clicks), /locations/juneau 17, /niches/plumber-website-design 13.
+
+**Near-page-1 clusters for the next content round (after the Dec 8 check):** auto body page ("collision repair website design" 134 impressions at 18.8, "auto body website design" 109 at 19.8, "auto body shop website design" 96 at 17.4); /blog/hvac-local-seo ("ac company seo" 131 at 7.1, "heating and cooling seo" 108 at 8.0, "air conditioning seo" 61 at 8.5, "seo basics for hvac companies" 72 at 11).
+
+**Not changed, on purpose:** no page edits this round. Every page that carries these queries was edited between Nov 20 and Dec 1 and recrawled on Dec 2; stacking edits resets Google's evaluation (Airway Heights: "airway heights seo" fell to 35.7 after Nov 24 and is back to 5 on Dec 2). No new pages while 16 existing pages are still waiting to be crawled.
+
+**What moves the HVAC and roofing searches (owner):** client credit links (none of the 9 clients asked yet; `docs/client-credit.md`), a real HVAC or roofing client with a case study, and free agency-directory profiles. Page-1 results for "hvac website design" are agencies with HVAC client work and many links; on-page text is not what separates us from them.
+
+**GitHub:** the connected GitHub connector is signed in as harveymmurphy-glitch and gets 403 "Resource not accessible by integration" on embra-tech/embratech; session git pushes are still refused. Pushing from Claude needs a GitHub account with push access to embra-tech (ideally the one Vercel deploys from) and the Claude GitHub app installed on the embra-tech organization.
+
+**Dec 4 follow-up (owner's export, Dec 3 vs Dec 1: position 18.7 to 28.9, impressions 1,511 to 174):** a sweep day compared with an unfinished day. Dec 1: 875 of 1,511 impressions came from 416 sweep queries at 14.1 (handyman page 560, plumber page 368; 1,367 desktop vs 136 mobile); without them, 569 at 26.4. Dec 3 was still marked incomplete (dotted line) and the standard daily report ended at Dec 1. Dec 2, complete: 620 impressions at 23.0, one of the best normal days. The 45 non-sweep queries on both days: 25.3 to 21.8 (28 better, 12 worse). Watch at Dec 8, on complete days only: in the partial Dec 3 data /blog/hvac-local-seo was at 36.8 (12 impressions; 8.1 on Dec 1), /niches/roofing-website-design 56.9 (10) and /niches/hvac-website-design 41.2 (5). To leave out the sweep in Search Console: Query → Custom (regex) → doesn't match `^website design for (handyman|plumbers) `.
+
+**Indexing, Dec 4:** requested the homepage, /services/care-plan, /portfolio/jcp-lawn-service, /portfolio/royal-home-health-care, /portfolio/alaska-handyman-services and /terms (the Dec 3 batch did not run: Chrome was not connected). Of the 11 requested on Dec 1, 8 are now indexed: /niches, /blog/website-roi-calculator, /blog/why-pagespeed-matters and /portfolio/tuxford-collision, pnd-laundry, vvasquez-handyman, alaska-fast-fix, bestbreaks. Still waiting: /services/web-design and /services/local-seo ("URL is unknown to Google"; the live pages return 200, index/follow, a self-canonical and are linked twice from the homepage) and /blog/local-seo-guide-for-service-businesses (discovered). Cost guide: still the Oct 2 duplicate.
+
 ## AR. City keywords, AI crawlers, Search Console indexing (2026-12-01, owner requested)
 
 Request: rank the top 10 cities and the next few (Centennial, Birmingham, Montgomery, Mesa, Tempe, Bridgeport) and their keywords at position 1 and in Google AI Overviews; check AI crawler access, Search Console and indexing; make sure no content is costing positions; report any animation, design or layout change.
@@ -1224,6 +1275,10 @@ Checked without a request:
 - Sitemap: Success, last read Nov 30, 53 pages. "Unknown" pages are a crawl-queue delay, not a sitemap problem.
 
 **Next indexing steps:** after the push, request a recrawl of the 10 city guides, plumber and HVAC pages (text changed) and resubmit the sitemap (new dates); then /services/care-plan, the 3 "unknown" case studies and /terms. About 10 requests a day.
+
+**Deployed Dec 2 (f783d68, AQ + AR):** owner pushed; all 53 live pages match the tested build (titles, descriptions, canonicals, H1, text, JSON-LD). Sitemap resubmitted Dec 2. Recrawl requested Dec 2 for /locations/spokane, juneau, brooklyn, anchorage, fairbanks, alabama, memphis, denver, phoenix, bridgeport, arkansas and /niches/plumber-website-design, /niches/hvac-website-design; the homepage hit the daily quota (request next). The quota is a rolling 24 hours, not a midnight reset.
+
+**Owner decision (Dec 1):** keep the 3D homepage hero as it is (mobile score 70 accepted). Do not raise it again unless the owner asks.
 
 ## AQ. External site review checked; share images, speed label, author link, address wording (2026-11-30, owner requested)
 

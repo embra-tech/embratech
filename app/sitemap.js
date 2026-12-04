@@ -24,6 +24,8 @@ export default function sitemap() {
   // 2026-12-01: example-search lists on the 10 city guides rewritten (customer searches only), Mesa and Denver FAQs,
   // Springfield named in the plumber and HVAC FAQs. Structured-data-only changes do not move lastmod.
   const dec01 = '2026-12-01';
+  // 2026-12-04: Juneau title restored to its pre-Nov 24 version.
+  const dec04 = '2026-12-04';
 
   // 2026-11-20: /services, /niches, /services/web-design, /pricing and /about gained the "Recent Client Projects" section.
   const corePages = [
@@ -51,7 +53,7 @@ export default function sitemap() {
     // 2026-11-02: city guides built from Search Console city queries (lib/cityGuides.js); deepened and live 2026-11-06
     { url: `${baseUrl}/locations/anchorage`,           lastModified: dec01,  changeFrequency: 'monthly',  priority: 0.7 },
     { url: `${baseUrl}/locations/fairbanks`,           lastModified: dec01,  changeFrequency: 'monthly',  priority: 0.7 },
-    { url: `${baseUrl}/locations/juneau`,              lastModified: dec01,  changeFrequency: 'monthly',  priority: 0.7 },
+    { url: `${baseUrl}/locations/juneau`,              lastModified: dec04,  changeFrequency: 'monthly',  priority: 0.7 },
     { url: `${baseUrl}/locations/denver`,              lastModified: dec01,  changeFrequency: 'monthly',  priority: 0.7 },
     { url: `${baseUrl}/locations/spokane`,             lastModified: dec01,  changeFrequency: 'monthly',  priority: 0.7 },
     { url: `${baseUrl}/locations/phoenix`,             lastModified: dec01,  changeFrequency: 'monthly',  priority: 0.7 },
