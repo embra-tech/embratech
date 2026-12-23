@@ -1,4 +1,4 @@
-import { Figtree, Inter, JetBrains_Mono } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import ThemeProvider from '../components/ThemeProvider';
 import ScrollManager from '../components/ScrollManager';
@@ -14,23 +14,26 @@ import { SpeedInsights } from '@vercel/speed-insights/next';
 import siteConfig from '../lib/site-config';
 import JsonLd from '../components/JsonLd';
 
-const figtree = Figtree({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800', '900'],
+// 2026-12-23: fonts are loaded from app/fonts instead of next/font/google. Google sometimes answers with font
+// links that have no file extension, which crashes the Next.js 14 build (vercel/next.js#99114). These are the
+// same variable font files Google served (Figtree v9, Inter v21, JetBrains Mono v24; Latin characters only).
+const figtree = localFont({
+  src: './fonts/figtree-latin.woff2',
+  weight: '300 900',
   variable: '--font-figtree',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const inter = localFont({
+  src: './fonts/inter-latin.woff2',
+  weight: '400 700',
   variable: '--font-inter',
   display: 'swap',
 });
 
-const jetbrains = JetBrains_Mono({
-  subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
+const jetbrains = localFont({
+  src: './fonts/jetbrains-mono-latin.woff2',
+  weight: '400 700',
   variable: '--font-jetbrains',
   display: 'swap',
 });

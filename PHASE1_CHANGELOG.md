@@ -1206,6 +1206,8 @@ Request: the owner and a friend visited the site and nothing reached Axiom. Make
 - `app/privacy/page.jsx`: section 2 and the date match what is now recorded. IPs stay shortened. `app/sitemap.js`: privacy date.
 - Fields and Axiom queries: `docs/visitor-tracking.md`.
 
+**Fonts (build fix):** the first deploy of this change failed in `next/font`, not in the tracking code. Google sometimes answers with font links that have no file extension, and the Next.js 14 loader crashes on them (vercel/next.js#99114; no 14.x release has the fix). `app/layout.jsx` now loads the same font files from `app/fonts` with `next/font/local`, so builds no longer contact Google. Font files are byte-identical to the ones shipped before; screenshots of 6 pages on phone and desktop match, and all 53 pages give Googlebot the same HTML apart from the generated font class names. To update a font, replace its file in `app/fonts`.
+
 **Dashboard note:** `page_duration` can now be sent more than once per page view (each one covers the time since the last), so "Avg time on page" and "Time on page by path" read low until they add up `duration_ms` by `page_id` first.
 
 **Google check (this version vs the version before it, both built locally):** all 53 sitemap pages, 4 redirects, the 404 page, robots.txt and llms.txt fetched as Googlebot and as a visitor. Status codes and headers are the same; titles, descriptions, canonicals, headings, links, JSON-LD and text are identical on 52 pages, and only the text of /privacy differs. Lighthouse mobile: SEO 100 and CLS 0 on 3 pages; plumber page, 10 runs each: LCP 1.59 s vs 1.60 s, TBT 279 ms before and 154 ms after (run-to-run noise). Tracker script +1.1 KB. Pages load normally when Axiom is slow or down.
