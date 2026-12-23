@@ -24,7 +24,7 @@ export const metadata = {
 import Link from 'next/link';
 import Breadcrumb from '../../components/Breadcrumb';
 
-const LAST_UPDATED = 'October 24, 2026';
+const LAST_UPDATED = 'December 23, 2026';
 
 // 2026-10-21: the page-level BreadcrumbList was removed; <Breadcrumb> already outputs an identical one.
 // Analytics, cookie, third-party and retention sections rewritten to match what the site's code
@@ -86,7 +86,7 @@ export default function PrivacyPage() {
               <h3>Information collected automatically</h3>
               <ul>
                 <li><strong>Log data</strong>, your IP address, browser type, operating system, referring URL, pages visited, and timestamps. This data is collected by our hosting provider (Vercel) in standard server logs.</li>
-                <li><strong>Our own visitor analytics</strong>, when you browse the site we record the pages you view, the previous page you viewed on our site, how long each page stays visible on your screen, your approximate location (country and city), your browser and device type, and a shortened version of your IP address with the last part removed. These records are linked by a random session ID stored in a first-party cookie called <code>embra_session</code>, and are stored with our logging provider, Axiom. We use them to understand which pages are useful and how visitors move through the site. We do not track you across other websites.</li>
+                <li><strong>Our own visitor analytics</strong>, when you browse the site we record the pages you view, the previous page you viewed on our site, how long each page stays visible on your screen and how far you scroll, whether you tap a phone, email, WhatsApp, contact or external link or start or send a form (never what you type into it), the website or campaign link that brought you here, your approximate location (country, region and city), your browser and device type, and a shortened version of your IP address with the last part removed. We also use these details to tell automated visits (bots) from people. These records are linked by a random session ID stored in a first-party cookie called <code>embra_session</code>, and are stored with our logging provider, Axiom. A basic record of each page request is kept even if your browser blocks scripts or cookies. We use these records to understand which pages are useful and how visitors move through the site. We do not track you across other websites.</li>
                 <li><strong>Vercel Analytics</strong>, aggregated page counts, referring websites and country-level location, collected without cookies.</li>
                 <li><strong>Performance data</strong>, Core Web Vitals and page-load metrics collected by Vercel Speed Insights. No personal identifiers are attached to this data.</li>
               </ul>

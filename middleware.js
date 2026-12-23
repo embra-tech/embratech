@@ -1,10 +1,12 @@
 import { NextResponse } from 'next/server';
+import { SESSION_COOKIE, SESSION_MAX_AGE, describeVisitor, sendToAxiom } from './lib/tracking';
 
-// ── Session cookie management ───────────────────────────────────
-// The middleware only manages the session cookie (id + creation time).
-// Pageview events are fired from the client via /api/track to avoid
-// prefetch inflation. The server ingest endpoint handles UA parsing,
-// bot detection, and all field enrichment.
+// ── Session cookie + page request log ───────────────────────────
+// 1. Gives each visit an ID (embra_session) and extends it by 30 minutes on every page request.
+//    The value never changes during a visit.
+// 2. Logs one "page_request" per page a browser actually opens, so a visit is on record even when the
+//    browser blocks scripts, cookies or /api/track. Prefetches and preloads are not logged.
+//    Page views, time on page and activity come from components/DurationTracker.jsx via /api/track.
 //
 // 2026-10-01: the former "bot-optimized serving" branch was removed.
 // It rewrote search-engine crawlers (Googlebot, Bingbot, Lighthouse…) to
@@ -15,27 +17,45 @@ import { NextResponse } from 'next/server';
 // 2026-11-24: the Lighthouse/PageSpeed rewrite to /api/bot-proxy was removed. It served speed-testing
 // tools a copy of each page with every <script> stripped ("instant 100/100 score"), so PageSpeed scores
 // did not describe what visitors get. Speed tests now receive exactly the same response as visitors.
-export function middleware(request) {
+export function middleware(request, event) {
   const response = NextResponse.next();
+  const { headers } = request;
+  const { pathname } = request.nextUrl;
 
-  let sessionData = null;
+  // Background fetches (link prefetches, in-site navigation data) must not start or alter a session
+  const dest = headers.get('sec-fetch-dest');
+  if (dest && dest !== 'document') return response;
+
+  let session = null;
   try {
-    const cookie = request.cookies.get('embra_session')?.value;
-    if (cookie) sessionData = JSON.parse(cookie);
+    const saved = JSON.parse(request.cookies.get(SESSION_COOKIE)?.value);
+    if (typeof saved?.id === 'string') session = saved;
   } catch (e) {}
+  if (!session) session = { id: crypto.randomUUID(), ts: Date.now() };
 
-  if (!sessionData) {
-    sessionData = {
-      id: crypto.randomUUID(),
-      ts: Date.now(),
-    };
-    response.cookies.set('embra_session', JSON.stringify(sessionData), {
-      maxAge: 30 * 60,
-      path: '/',
-      sameSite: 'lax',
-      // HTTPS-only in production; still readable by DurationTracker (not httpOnly).
-      secure: process.env.NODE_ENV === 'production',
-    });
+  response.cookies.set(SESSION_COOKIE, JSON.stringify(session), {
+    maxAge: SESSION_MAX_AGE,
+    path: '/',
+    sameSite: 'lax',
+    // HTTPS-only in production; still readable by DurationTracker (not httpOnly).
+    secure: process.env.NODE_ENV === 'production',
+  });
+
+  const preloading = /prefetch|prerender/i.test(headers.get('sec-purpose') || headers.get('purpose') || '');
+  if (request.method === 'GET' && dest === 'document' && !preloading && !pathname.startsWith('/.')) {
+    // waitUntil: runs after the response is sent, so logging never slows a page down
+    event.waitUntil(
+      sendToAxiom([
+        {
+          type: 'visitor_tracking',
+          event_type: 'page_request',
+          session_id: session.id,
+          path: pathname,
+          ...describeVisitor(headers),
+          timestamp: new Date().toISOString(),
+        },
+      ])
+    );
   }
 
   return response;

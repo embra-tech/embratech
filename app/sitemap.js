@@ -26,6 +26,8 @@ export default function sitemap() {
   const dec01 = '2026-12-01';
   // 2026-12-04: Juneau title restored to its pre-Nov 24 version.
   const dec04 = '2026-12-04';
+  // 2026-12-23: privacy policy wording updated for the visitor tracking fix (changelog AU). No other page changed.
+  const dec23 = '2026-12-23';
 
   // 2026-11-20: /services, /niches, /services/web-design, /pricing and /about gained the "Recent Client Projects" section.
   const corePages = [
@@ -41,7 +43,7 @@ export default function sitemap() {
     { url: `${baseUrl}/blog`,                          lastModified: nov24,         changeFrequency: 'weekly',   priority: 0.8 },
     { url: `${baseUrl}/contact`,                       lastModified: oct13,         changeFrequency: 'monthly',  priority: 0.8 },
     { url: `${baseUrl}/about`,                         lastModified: nov24,         changeFrequency: 'monthly',  priority: 0.7 },
-    { url: `${baseUrl}/privacy`,                       lastModified: oct21,         changeFrequency: 'yearly',   priority: 0.3 },
+    { url: `${baseUrl}/privacy`,                       lastModified: dec23,         changeFrequency: 'yearly',   priority: 0.3 },
     { url: `${baseUrl}/terms`,                         lastModified: oct13,         changeFrequency: 'yearly',   priority: 0.3 },
   ];
 

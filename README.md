@@ -25,10 +25,11 @@ npm start
 
 | Variable | Used by | Purpose |
 |---|---|---|
-| `AXIOM_TOKEN` | `/api/lead`, `/api/track` | Axiom ingest token |
-| `AXIOM_DATASET` | `/api/lead`, `/api/track` | Axiom dataset name |
+| `AXIOM_TOKEN` | `/api/lead`, `/api/track`, `middleware.js` | Axiom ingest token |
+| `AXIOM_DATASET` | `/api/lead`, `/api/track`, `middleware.js` | Axiom dataset name |
+| `INTERNAL_IPS` | `/api/track`, `middleware.js` | Comma-separated office IPs; matching visits get `is_internal: true` |
 
-Without these, `/api/lead` falls back to Vercel logs and `/api/track` sends nothing.
+Without these, `/api/lead` falls back to Vercel logs and visitor tracking stores nothing (in production it logs an error).
 
 ## Structure
 
@@ -40,12 +41,13 @@ app/
   blog/ blog/[slug]/ contact/ locations/[city]/ privacy/ terms/
   sitemap.js            generates /sitemap.xml
   api/lead/route.js     backup copy of contact-form leads, sent to Axiom
-  api/track/route.js    first-party pageview and duration events, sent to Axiom
+  api/track/route.js    first-party pageview, duration and activity events, sent to Axiom
 components/             UI sections (Hero, Showcase, Services, Testimonials, …)
 components/three/       WebGL scenes
 lib/site-config.js      single source of truth for brand, contact and schema data
 lib/blogData.js         blog post content
-middleware.js           sets the session cookie only (crawlers are treated the same as visitors)
+lib/tracking.js         visitor fields, bot rules and Axiom writes (see docs/visitor-tracking.md)
+middleware.js           session cookie and page request log (crawlers are treated the same as visitors)
 public/robots.txt       crawl rules + sitemap location
 public/llms.txt         guide for AI assistants
 ```

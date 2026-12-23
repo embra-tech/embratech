@@ -1185,6 +1185,33 @@ Owner's list (Search Console, top queries): roofing website design 40/31.3, roof
 
 **Undo:** revert the commit; or restore the old Juneau metaTitle in lib/cityGuides.js alone.
 
+## AU. Visitor tracking fix: missed visits, bot labels, activity (2026-12-23, owner requested)
+
+Request: the owner and a friend visited the site and nothing reached Axiom. Make tracking capture IP, location, duration and activity, separate bots from people, and do not hurt Google rankings.
+
+**Evidence.** Vercel Analytics counted 63 page views from Dec 16 to Dec 23 (12:55 IST); Axiom had 46 non-bot page views. The two India visits on Dec 22-23 (Samsung Internet, 23:30-01:30 IST) are in Vercel and not in Axiom.
+
+**Causes, reproduced locally with the live code:**
+- Returning to a tab left open for 30+ minutes logged nothing.
+- With cookies blocked, or `/api/track` blocked by an ad blocker, nothing was logged.
+- A page restored from the browser cache after the 30-minute cookie expired, or loaded in the background, lost its page view.
+- After switching apps and coming back, time on the page was no longer counted.
+- Writes rejected by Axiom were ignored without a log line.
+
+**Changes**
+- `lib/tracking.js` (new): visitor fields, bot rules, Axiom writes that check the reply and log failures.
+- `middleware.js`: session cookie renewed on each page request (approved in Z); one `page_request` event per page a browser opens, sent after the response. Responses are unchanged for visitors and crawlers.
+- `components/DurationTracker.jsx`: starts a session itself when the cookie is missing; counts restored, background-loaded and resumed pages; full time on page; scroll depth; contact and form actions (never typed content).
+- `app/api/track/route.js`: accepts only known events; adds `visitor_type` (human, bot, suspected_bot), `region`, `is_internal` (from `INTERNAL_IPS`), `page_id`.
+- `app/privacy/page.jsx`: section 2 and the date match what is now recorded. IPs stay shortened. `app/sitemap.js`: privacy date.
+- Fields and Axiom queries: `docs/visitor-tracking.md`.
+
+**Dashboard note:** `page_duration` can now be sent more than once per page view (each one covers the time since the last), so "Avg time on page" and "Time on page by path" read low until they add up `duration_ms` by `page_id` first.
+
+**Google check (this version vs the version before it, both built locally):** all 53 sitemap pages, 4 redirects, the 404 page, robots.txt and llms.txt fetched as Googlebot and as a visitor. Status codes and headers are the same; titles, descriptions, canonicals, headings, links, JSON-LD and text are identical on 52 pages, and only the text of /privacy differs. Lighthouse mobile: SEO 100 and CLS 0 on 3 pages; plumber page, 10 runs each: LCP 1.59 s vs 1.60 s, TBT 279 ms before and 154 ms after (run-to-run noise). Tracker script +1.1 KB. Pages load normally when Axiom is slow or down.
+
+**Undo:** revert the commit.
+
 ## AT. 7-day analysis ("17 to 24"), top 30 queries, AI Overviews; Juneau title restored (2026-12-04, owner requested)
 
 Request: deep analysis of the last 7 days in Search Console, the website and performance; why positions dropped from 17 to 24, and fix it; top 3 for the top 30 queries and in Google AI Overviews.
